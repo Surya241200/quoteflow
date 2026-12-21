@@ -1,0 +1,16 @@
+# Production profile: PostgreSQL.
+# Activate with --spring.profiles.active=prod (add ,kafka for event publishing).
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/quoteflow}
+    username: ${DB_USERNAME:quoteflow}
+    password: ${DB_PASSWORD:quoteflow}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # 'update' keeps this demo runnable against a fresh database.
+      # A real deployment should use Flyway/Liquibase migrations + validate (see roadmap).
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false

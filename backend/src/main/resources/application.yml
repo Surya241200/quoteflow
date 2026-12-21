@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: quoteflow
+  # Default profile: embedded H2, zero setup for local dev.
+  datasource:
+    url: jdbc:h2:mem:quoteflow;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+quoteflow:
+  cors:
+    allowed-origin: http://localhost:5173
+  kafka:
+    topic: quote-status-changed
